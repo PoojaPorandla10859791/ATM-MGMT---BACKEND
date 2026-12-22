@@ -6,6 +6,9 @@ public enum ReplenishmentStatus {
     APPROVED,
     SCHEDULED,
     DISPATCHED,
+    ARRIVED,
+    LOADED,
+    VERIFICATION_PENDING,
     VERIFIED,
     CANCELLED
 }

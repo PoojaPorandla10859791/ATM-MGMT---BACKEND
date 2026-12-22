@@ -13,10 +13,25 @@ public class ReplenishmentResponse {
     private String currency;
     private ReplenishmentStatus status;
 
+    private String requestedBy;
     private LocalDateTime requestedAt;
+
+    private String approvedBy;
+    private LocalDateTime approvedAt;
+
     private LocalDateTime scheduledAt;
+    private LocalDateTime scheduledFor;
+
     private LocalDateTime dispatchedAt;
+    private LocalDateTime arrivedAt;
+
+    private LocalDateTime loadedAt;
+    private String handoffReference;
+
+    private String verifiedBy;
     private LocalDateTime verifiedAt;
+    private String verificationReference;
+
     private LocalDateTime cancelledAt;
 
     public ReplenishmentResponse() {
@@ -62,12 +77,36 @@ public class ReplenishmentResponse {
         this.status = status;
     }
 
+    public String getRequestedBy() {
+        return requestedBy;
+    }
+
+    public void setRequestedBy(String requestedBy) {
+        this.requestedBy = requestedBy;
+    }
+
     public LocalDateTime getRequestedAt() {
         return requestedAt;
     }
 
     public void setRequestedAt(LocalDateTime requestedAt) {
         this.requestedAt = requestedAt;
+    }
+
+    public String getApprovedBy() {
+        return approvedBy;
+    }
+
+    public void setApprovedBy(String approvedBy) {
+        this.approvedBy = approvedBy;
+    }
+
+    public LocalDateTime getApprovedAt() {
+        return approvedAt;
+    }
+
+    public void setApprovedAt(LocalDateTime approvedAt) {
+        this.approvedAt = approvedAt;
     }
 
     public LocalDateTime getScheduledAt() {
@@ -78,6 +117,14 @@ public class ReplenishmentResponse {
         this.scheduledAt = scheduledAt;
     }
 
+    public LocalDateTime getScheduledFor() {
+        return scheduledFor;
+    }
+
+    public void setScheduledFor(LocalDateTime scheduledFor) {
+        this.scheduledFor = scheduledFor;
+    }
+
     public LocalDateTime getDispatchedAt() {
         return dispatchedAt;
     }
@@ -86,12 +133,52 @@ public class ReplenishmentResponse {
         this.dispatchedAt = dispatchedAt;
     }
 
+    public LocalDateTime getArrivedAt() {
+        return arrivedAt;
+    }
+
+    public void setArrivedAt(LocalDateTime arrivedAt) {
+        this.arrivedAt = arrivedAt;
+    }
+
+    public LocalDateTime getLoadedAt() {
+        return loadedAt;
+    }
+
+    public void setLoadedAt(LocalDateTime loadedAt) {
+        this.loadedAt = loadedAt;
+    }
+
+    public String getHandoffReference() {
+        return handoffReference;
+    }
+
+    public void setHandoffReference(String handoffReference) {
+        this.handoffReference = handoffReference;
+    }
+
+    public String getVerifiedBy() {
+        return verifiedBy;
+    }
+
+    public void setVerifiedBy(String verifiedBy) {
+        this.verifiedBy = verifiedBy;
+    }
+
     public LocalDateTime getVerifiedAt() {
         return verifiedAt;
     }
 
     public void setVerifiedAt(LocalDateTime verifiedAt) {
         this.verifiedAt = verifiedAt;
+    }
+
+    public String getVerificationReference() {
+        return verificationReference;
+    }
+
+    public void setVerificationReference(String verificationReference) {
+        this.verificationReference = verificationReference;
     }
 
     public LocalDateTime getCancelledAt() {
