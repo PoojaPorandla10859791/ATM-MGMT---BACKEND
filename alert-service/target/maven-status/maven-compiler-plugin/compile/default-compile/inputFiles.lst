@@ -1,0 +1,10 @@
+C:\Training\ATM-Management-System\alert-service\src\main\java\com\example\atm\alert\AlertServiceApplication.java
+C:\Training\ATM-Management-System\alert-service\src\main\java\com\example\atm\alert\controller\AlertController.java
+C:\Training\ATM-Management-System\alert-service\src\main\java\com\example\atm\alert\dto\AcknowledgeAlertRequest.java
+C:\Training\ATM-Management-System\alert-service\src\main\java\com\example\atm\alert\dto\AlertResponse.java
+C:\Training\ATM-Management-System\alert-service\src\main\java\com\example\atm\alert\dto\EscalateAlertRequest.java
+C:\Training\ATM-Management-System\alert-service\src\main\java\com\example\atm\alert\entity\Alert.java
+C:\Training\ATM-Management-System\alert-service\src\main\java\com\example\atm\alert\enums\AlertSeverity.java
+C:\Training\ATM-Management-System\alert-service\src\main\java\com\example\atm\alert\enums\AlertStatus.java
+C:\Training\ATM-Management-System\alert-service\src\main\java\com\example\atm\alert\repository\AlertRepository.java
+C:\Training\ATM-Management-System\alert-service\src\main\java\com\example\atm\alert\service\AlertService.java

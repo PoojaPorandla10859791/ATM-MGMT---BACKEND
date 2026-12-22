@@ -1,0 +1,7 @@
+C:\Training\ATM-Management-System\api-gateway\src\main\java\com\example\atm\gateway\ApiGatewayApplication.java
+C:\Training\ATM-Management-System\api-gateway\src\main\java\com\example\atm\gateway\config\GatewaySecurityConfig.java
+C:\Training\ATM-Management-System\api-gateway\src\main\java\com\example\atm\gateway\config\WebClientConfig.java
+C:\Training\ATM-Management-System\api-gateway\src\main\java\com\example\atm\gateway\controller\GatewayCsrfController.java
+C:\Training\ATM-Management-System\api-gateway\src\main\java\com\example\atm\gateway\dto\AuthenticatedUserResponse.java
+C:\Training\ATM-Management-System\api-gateway\src\main\java\com\example\atm\gateway\security\GatewayAuthenticationFilter.java
+C:\Training\ATM-Management-System\api-gateway\src\main\java\com\example\atm\gateway\security\SessionValidationService.java

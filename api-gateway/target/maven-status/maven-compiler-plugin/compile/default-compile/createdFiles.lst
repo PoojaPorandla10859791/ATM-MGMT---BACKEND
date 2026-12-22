@@ -1,0 +1,7 @@
+com\example\atm\gateway\ApiGatewayApplication.class
+com\example\atm\gateway\config\WebClientConfig.class
+com\example\atm\gateway\controller\GatewayCsrfController.class
+com\example\atm\gateway\dto\AuthenticatedUserResponse.class
+com\example\atm\gateway\security\GatewayAuthenticationFilter.class
+com\example\atm\gateway\config\GatewaySecurityConfig.class
+com\example\atm\gateway\security\SessionValidationService.class
