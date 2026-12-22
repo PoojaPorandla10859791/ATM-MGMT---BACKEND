@@ -1,0 +1,9 @@
+C:\Training\ATM-Management-System\atm-registry-service\src\main\java\com\example\atm\registry\AtmRegistryServiceApplication.java
+C:\Training\ATM-Management-System\atm-registry-service\src\main\java\com\example\atm\registry\controller\AtmController.java
+C:\Training\ATM-Management-System\atm-registry-service\src\main\java\com\example\atm\registry\dto\CreateAtmRequest.java
+C:\Training\ATM-Management-System\atm-registry-service\src\main\java\com\example\atm\registry\dto\UpdateAtmRequest.java
+C:\Training\ATM-Management-System\atm-registry-service\src\main\java\com\example\atm\registry\dto\UpdateAtmStatusRequest.java
+C:\Training\ATM-Management-System\atm-registry-service\src\main\java\com\example\atm\registry\entity\Atm.java
+C:\Training\ATM-Management-System\atm-registry-service\src\main\java\com\example\atm\registry\enums\AtmStatus.java
+C:\Training\ATM-Management-System\atm-registry-service\src\main\java\com\example\atm\registry\repository\AtmRepository.java
+C:\Training\ATM-Management-System\atm-registry-service\src\main\java\com\example\atm\registry\service\AtmService.java
