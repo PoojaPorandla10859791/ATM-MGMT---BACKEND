@@ -1,0 +1,8 @@
+com\example\atm\monitoring\controller\AtmMonitoringController.class
+com\example\atm\monitoring\entity\MonitoringEvent.class
+com\example\atm\monitoring\MonitoringServiceApplication.class
+com\example\atm\monitoring\scheduler\HeartbeatMonitoringScheduler.class
+com\example\atm\monitoring\entity\AtmHealth.class
+com\example\atm\monitoring\service\AtmMonitoringService.class
+com\example\atm\monitoring\repository\MonitoringEventRepository.class
+com\example\atm\monitoring\repository\AtmHealthRepository.class
