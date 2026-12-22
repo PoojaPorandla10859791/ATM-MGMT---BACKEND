@@ -31,6 +31,12 @@ public class FaultTicket {
 
     private LocalDateTime resolvedAt;
 
+    // Resolution evidence
+    @Column(length = 2000)
+    private String resolutionNotes;
+
+    private String evidenceReference;
+
     public FaultTicket() {
     }
 
@@ -104,5 +110,21 @@ public class FaultTicket {
 
     public void setResolvedAt(LocalDateTime resolvedAt) {
         this.resolvedAt = resolvedAt;
+    }
+
+    public String getResolutionNotes() {
+        return resolutionNotes;
+    }
+
+    public void setResolutionNotes(String resolutionNotes) {
+        this.resolutionNotes = resolutionNotes;
+    }
+
+    public String getEvidenceReference() {
+        return evidenceReference;
+    }
+
+    public void setEvidenceReference(String evidenceReference) {
+        this.evidenceReference = evidenceReference;
     }
 }

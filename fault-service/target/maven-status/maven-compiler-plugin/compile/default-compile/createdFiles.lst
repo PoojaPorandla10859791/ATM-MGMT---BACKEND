@@ -1,0 +1,11 @@
+com\example\atm\fault\dto\UpdateFaultStatusRequest.class
+com\example\atm\fault\enums\FaultStatus.class
+com\example\atm\fault\entity\FaultTicket.class
+com\example\atm\fault\FaultServiceApplication.class
+com\example\atm\fault\repository\FaultTicketRepository.class
+com\example\atm\fault\controller\FaultController.class
+com\example\atm\fault\dto\AssignTechnicianRequest.class
+com\example\atm\fault\dto\FaultTicketResponse.class
+com\example\atm\fault\service\FaultService.class
+com\example\atm\fault\dto\ResolveFaultRequest.class
+com\example\atm\fault\dto\CreateFaultTicketRequest.class

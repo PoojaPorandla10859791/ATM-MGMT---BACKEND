@@ -16,6 +16,9 @@ public class FaultTicketResponse {
     private LocalDateTime updatedAt;
     private LocalDateTime resolvedAt;
 
+    private String resolutionNotes;
+    private String evidenceReference;
+
     public FaultTicketResponse() {
     }
 
@@ -89,5 +92,21 @@ public class FaultTicketResponse {
 
     public void setResolvedAt(LocalDateTime resolvedAt) {
         this.resolvedAt = resolvedAt;
+    }
+
+    public String getResolutionNotes() {
+        return resolutionNotes;
+    }
+
+    public void setResolutionNotes(String resolutionNotes) {
+        this.resolutionNotes = resolutionNotes;
+    }
+
+    public String getEvidenceReference() {
+        return evidenceReference;
+    }
+
+    public void setEvidenceReference(String evidenceReference) {
+        this.evidenceReference = evidenceReference;
     }
 }

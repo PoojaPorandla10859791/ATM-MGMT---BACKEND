@@ -1,8 +1,8 @@
 package com.example.atm.cashbalance.service;
 
-import java.util.List;
-import java.time.LocalDateTime;
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -13,7 +13,6 @@ import com.example.atm.cashbalance.dto.CashObservationRequest;
 import com.example.atm.cashbalance.entity.AtmCashBalance;
 import com.example.atm.cashbalance.entity.CashCassette;
 import com.example.atm.cashbalance.entity.CashObservation;
-
 import com.example.atm.cashbalance.repository.AtmCashBalanceRepository;
 import com.example.atm.cashbalance.repository.CashCassetteRepository;
 import com.example.atm.cashbalance.repository.CashObservationRepository;
@@ -25,7 +24,6 @@ public class CashBalanceService {
     private final CashCassetteRepository cassetteRepository;
     private final CashObservationRepository observationRepository;
 
-    // Constructor Injection
     public CashBalanceService(
             AtmCashBalanceRepository balanceRepository,
             CashCassetteRepository cassetteRepository,
@@ -36,31 +34,42 @@ public class CashBalanceService {
         this.observationRepository = observationRepository;
     }
 
-    // 1. Get all ATM cash balances
+    // API 1: Get all ATM cash balances
+    @Transactional(readOnly = true)
     public List<AtmCashBalance> getAllBalances() {
 
         return balanceRepository.findAll();
     }
 
-    // 2. Get ATM cash balance by ID
+    // API 2: Get ATM cash balance by ID
+    @Transactional(readOnly = true)
     public AtmCashBalance getBalanceByAtmId(String atmId) {
 
-        return balanceRepository.findById(atmId)
+        if (atmId == null || atmId.isBlank()) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "ATM ID is required");
+        }
+
+        return balanceRepository.findById(atmId.trim())
                 .orElseThrow(() ->
                         new ResponseStatusException(
                                 HttpStatus.NOT_FOUND,
                                 "ATM cash balance not found"));
     }
 
-    // 3. Get cassette balances
+    // API 3: Get cassette balances
+    @Transactional(readOnly = true)
     public List<CashCassette> getCassettes(String atmId) {
 
-        getBalanceByAtmId(atmId);
+        AtmCashBalance balance = getBalanceByAtmId(atmId);
 
-        return cassetteRepository.findByAtmId(atmId);
+        return cassetteRepository.findByAtmId(
+                balance.getAtmId());
     }
 
-    // 4. Get low-cash ATMs
+    // API 4: Get low-cash ATMs
+    @Transactional(readOnly = true)
     public List<AtmCashBalance> getLowCashAtms() {
 
         return balanceRepository.findAll()
@@ -73,12 +82,21 @@ public class CashBalanceService {
                 .toList();
     }
 
-    // 5. Record simulated cash observation
+    // API 5: Record simulated cash observation
     @Transactional
     public CashObservation recordObservation(
             CashObservationRequest request) {
 
-        // Validate observed cash amount
+        // Validate request
+        if (request == null ||
+                request.getAtmId() == null ||
+                request.getAtmId().isBlank()) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "ATM ID is required");
+        }
+
         if (request.getObservedCash() == null ||
                 request.getObservedCash().compareTo(
                         BigDecimal.ZERO) < 0) {
@@ -88,45 +106,33 @@ public class CashBalanceService {
                     "Observed cash must be zero or greater");
         }
 
-        // Find existing ATM balance
-        AtmCashBalance balance = balanceRepository
-                .findById(request.getAtmId())
-                .orElseThrow(() ->
-                        new ResponseStatusException(
-                                HttpStatus.NOT_FOUND,
-                                "ATM cash balance not found"));
+        // Find ATM balance
+        AtmCashBalance balance =
+                getBalanceByAtmId(request.getAtmId());
 
         // Validate currency
         if (balance.getCurrency() == null ||
                 request.getCurrency() == null ||
                 !balance.getCurrency().equalsIgnoreCase(
-                        request.getCurrency())) {
+                        request.getCurrency().trim())) {
 
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
                     "Currency does not match ATM balance");
         }
 
-        // Get current timestamp
-        LocalDateTime now = LocalDateTime.now();
-
-        // Create cash observation
+        // Create observation
         CashObservation observation = new CashObservation();
 
-        observation.setAtmId(request.getAtmId());
+        observation.setAtmId(balance.getAtmId());
         observation.setObservedCash(request.getObservedCash());
         observation.setCurrency(balance.getCurrency());
         observation.setSource("SIMULATED");
-        observation.setObservationTime(now);
+        observation.setObservationTime(LocalDateTime.now());
 
-        // Update ATM cash balance
-        balance.setTotalCash(request.getObservedCash());
-        balance.setLastUpdated(now);
+        // Do not overwrite ATM balance
+        // Observations are reconciled separately
 
-        // Save balance
-        balanceRepository.save(balance);
-
-        // Save observation
         return observationRepository.save(observation);
     }
 }

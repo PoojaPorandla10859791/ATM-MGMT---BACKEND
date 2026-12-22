@@ -5,13 +5,14 @@ import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
-import jakarta.validation.Valid;
-
 import com.example.atm.fault.dto.AssignTechnicianRequest;
 import com.example.atm.fault.dto.CreateFaultTicketRequest;
 import com.example.atm.fault.dto.FaultTicketResponse;
+import com.example.atm.fault.dto.ResolveFaultRequest;
 import com.example.atm.fault.dto.UpdateFaultStatusRequest;
 import com.example.atm.fault.service.FaultService;
+
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/fault-tickets")
@@ -19,7 +20,6 @@ public class FaultController {
 
     private final FaultService faultService;
 
-    // Constructor Injection
     public FaultController(FaultService faultService) {
         this.faultService = faultService;
     }
@@ -42,7 +42,8 @@ public class FaultController {
 
     // API 3: Get fault ticket by ID
     @GetMapping("/{id}")
-    public FaultTicketResponse getTicketById(@PathVariable Long id) {
+    public FaultTicketResponse getTicketById(
+            @PathVariable Long id) {
 
         return faultService.getTicketById(id);
     }
@@ -67,8 +68,10 @@ public class FaultController {
 
     // API 6: Resolve fault ticket
     @PostMapping("/{id}/resolve")
-    public FaultTicketResponse resolveTicket(@PathVariable Long id) {
+    public FaultTicketResponse resolveTicket(
+            @PathVariable Long id,
+            @Valid @RequestBody ResolveFaultRequest request) {
 
-        return faultService.resolveTicket(id);
+        return faultService.resolveTicket(id, request);
     }
 }

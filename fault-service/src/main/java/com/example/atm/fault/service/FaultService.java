@@ -11,6 +11,7 @@ import org.springframework.web.server.ResponseStatusException;
 import com.example.atm.fault.dto.AssignTechnicianRequest;
 import com.example.atm.fault.dto.CreateFaultTicketRequest;
 import com.example.atm.fault.dto.FaultTicketResponse;
+import com.example.atm.fault.dto.ResolveFaultRequest;
 import com.example.atm.fault.dto.UpdateFaultStatusRequest;
 import com.example.atm.fault.entity.FaultTicket;
 import com.example.atm.fault.enums.FaultStatus;
@@ -21,14 +22,14 @@ public class FaultService {
 
     private final FaultTicketRepository repository;
 
-    // Constructor Injection
     public FaultService(FaultTicketRepository repository) {
         this.repository = repository;
     }
 
-    // 1. Create fault ticket
+    // API 1: Create fault ticket
     @Transactional
-    public FaultTicketResponse createTicket(CreateFaultTicketRequest request) {
+    public FaultTicketResponse createTicket(
+            CreateFaultTicketRequest request) {
 
         FaultTicket ticket = new FaultTicket();
 
@@ -45,7 +46,8 @@ public class FaultService {
         return toResponse(repository.save(ticket));
     }
 
-    // 2. Get all fault tickets
+    // API 2: Get all fault tickets
+    @Transactional(readOnly = true)
     public List<FaultTicketResponse> getAllTickets() {
 
         return repository.findAll()
@@ -54,16 +56,18 @@ public class FaultService {
                 .toList();
     }
 
-    // 3. Get fault ticket by ID
+    // API 3: Get fault ticket by ID
+    @Transactional(readOnly = true)
     public FaultTicketResponse getTicketById(Long id) {
 
         return toResponse(findTicket(id));
     }
 
-    // 4. Assign technician
+    // API 4: Assign technician
     @Transactional
     public FaultTicketResponse assignTechnician(
-            Long id, AssignTechnicianRequest request) {
+            Long id,
+            AssignTechnicianRequest request) {
 
         FaultTicket ticket = findTicket(id);
 
@@ -73,30 +77,32 @@ public class FaultService {
                     "Only OPEN tickets can be assigned");
         }
 
-        ticket.setAssignedTechnician(request.getTechnicianName());
+        ticket.setAssignedTechnician(
+                request.getTechnicianName());
+
         ticket.setStatus(FaultStatus.ASSIGNED);
         ticket.setUpdatedAt(LocalDateTime.now());
 
         return toResponse(repository.save(ticket));
     }
 
-    // 5. Update fault status
+    // API 5: Update fault status
     @Transactional
     public FaultTicketResponse updateStatus(
-            Long id, UpdateFaultStatusRequest request) {
+            Long id,
+            UpdateFaultStatusRequest request) {
 
         FaultTicket ticket = findTicket(id);
 
         FaultStatus current = ticket.getStatus();
         FaultStatus requested = request.getStatus();
 
-        // Allowed transitions through the status endpoint
         boolean validTransition =
-                (current == FaultStatus.ASSIGNED &&
-                        requested == FaultStatus.IN_PROGRESS)
+                (current == FaultStatus.ASSIGNED
+                        && requested == FaultStatus.IN_PROGRESS)
                 ||
-                (current == FaultStatus.RESOLVED &&
-                        requested == FaultStatus.CLOSED);
+                (current == FaultStatus.RESOLVED
+                        && requested == FaultStatus.CLOSED);
 
         if (!validTransition) {
             throw new ResponseStatusException(
@@ -110,9 +116,11 @@ public class FaultService {
         return toResponse(repository.save(ticket));
     }
 
-    // 6. Resolve fault ticket
+    // API 6: Resolve fault ticket
     @Transactional
-    public FaultTicketResponse resolveTicket(Long id) {
+    public FaultTicketResponse resolveTicket(
+            Long id,
+            ResolveFaultRequest request) {
 
         FaultTicket ticket = findTicket(id);
 
@@ -122,7 +130,24 @@ public class FaultService {
                     "Only IN_PROGRESS tickets can be resolved");
         }
 
+        if (request == null
+                || request.getResolutionNotes() == null
+                || request.getResolutionNotes().isBlank()
+                || request.getEvidenceReference() == null
+                || request.getEvidenceReference().isBlank()) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Resolution notes and evidence reference are required");
+        }
+
         LocalDateTime now = LocalDateTime.now();
+
+        ticket.setResolutionNotes(
+                request.getResolutionNotes().trim());
+
+        ticket.setEvidenceReference(
+                request.getEvidenceReference().trim());
 
         ticket.setStatus(FaultStatus.RESOLVED);
         ticket.setResolvedAt(now);
@@ -131,7 +156,7 @@ public class FaultService {
         return toResponse(repository.save(ticket));
     }
 
-    // Helper: Find ticket
+    // Find ticket
     private FaultTicket findTicket(Long id) {
 
         return repository.findById(id)
@@ -141,7 +166,7 @@ public class FaultService {
                                 "Fault ticket not found"));
     }
 
-    // Helper: Convert Entity to Response DTO
+    // Convert entity to response DTO
     private FaultTicketResponse toResponse(FaultTicket ticket) {
 
         FaultTicketResponse response = new FaultTicketResponse();
@@ -151,10 +176,18 @@ public class FaultService {
         response.setFaultType(ticket.getFaultType());
         response.setDescription(ticket.getDescription());
         response.setStatus(ticket.getStatus());
-        response.setAssignedTechnician(ticket.getAssignedTechnician());
+        response.setAssignedTechnician(
+                ticket.getAssignedTechnician());
+
         response.setCreatedAt(ticket.getCreatedAt());
         response.setUpdatedAt(ticket.getUpdatedAt());
         response.setResolvedAt(ticket.getResolvedAt());
+
+        response.setResolutionNotes(
+                ticket.getResolutionNotes());
+
+        response.setEvidenceReference(
+                ticket.getEvidenceReference());
 
         return response;
     }

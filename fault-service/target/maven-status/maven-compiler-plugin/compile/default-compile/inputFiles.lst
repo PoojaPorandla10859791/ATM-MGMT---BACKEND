@@ -1,0 +1,11 @@
+C:\Training\ATM-Management-System\fault-service\src\main\java\com\example\atm\fault\controller\FaultController.java
+C:\Training\ATM-Management-System\fault-service\src\main\java\com\example\atm\fault\dto\AssignTechnicianRequest.java
+C:\Training\ATM-Management-System\fault-service\src\main\java\com\example\atm\fault\dto\CreateFaultTicketRequest.java
+C:\Training\ATM-Management-System\fault-service\src\main\java\com\example\atm\fault\dto\FaultTicketResponse.java
+C:\Training\ATM-Management-System\fault-service\src\main\java\com\example\atm\fault\dto\ResolveFaultRequest.java
+C:\Training\ATM-Management-System\fault-service\src\main\java\com\example\atm\fault\dto\UpdateFaultStatusRequest.java
+C:\Training\ATM-Management-System\fault-service\src\main\java\com\example\atm\fault\entity\FaultTicket.java
+C:\Training\ATM-Management-System\fault-service\src\main\java\com\example\atm\fault\enums\FaultStatus.java
+C:\Training\ATM-Management-System\fault-service\src\main\java\com\example\atm\fault\FaultServiceApplication.java
+C:\Training\ATM-Management-System\fault-service\src\main\java\com\example\atm\fault\repository\FaultTicketRepository.java
+C:\Training\ATM-Management-System\fault-service\src\main\java\com\example\atm\fault\service\FaultService.java
